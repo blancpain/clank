@@ -35,13 +35,13 @@ jq -n '{
   hookSpecificOutput: {
     hookEventName: "PreToolUse",
     permissionDecision: "ask",
-    permissionDecisionReason: "git push publishes these commits."
+    permissionDecisionReason: "SQL write (ALTER/INSERT) via MCP postgres."
   }
 }'
 exit 0
 ```
 
-`permissionDecision` also accepts `"deny"` (equivalent to `exit 2`, with the reason shown to the model) and `"allow"`. To give the model a non-blocking note instead of a prompt, set `hookSpecificOutput.additionalContext`. Run block rules before ask rules, so a command that is both (a push chained with `rm`) is blocked rather than prompted.
+`permissionDecision` also accepts `"deny"` (equivalent to `exit 2`, with the reason shown to the model) and `"allow"`. To give the model a non-blocking note instead of a prompt, set `hookSpecificOutput.additionalContext`. Run block rules before ask rules, so a call that matches both is blocked rather than prompted.
 
 **JSON decision output (PostToolUse):** instead of using exit codes, emit a JSON decision to stdout with `exit 0`. This lets the model react and fix issues rather than just being blocked:
 
