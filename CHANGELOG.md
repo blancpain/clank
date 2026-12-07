@@ -11,6 +11,12 @@ lands; keep entries short — the diff is the detail.
   a remote branch deletion through unprompted. Pushes now follow the project's ordinary
   permission settings; `review-before-commit` still gives the review reminder at commit time.
   The block rules for destructive SQL and file deletion are unchanged.
+- **Supabase MCP pin raised to 0.21.0** (`chore/supabase-mcp-pin-0.21.0`, was 0.19.0). The only
+  tool change is a new read-only `get_issues` in the `debugging` group, which takes no SQL.
+  `execute_sql` and `apply_migration` keep their names and `query` parameter, so the safety hook's
+  `matcher` and the `database-reviewer` `tools` list still match. The default tool groups are
+  unchanged, so `SUPABASE_MCP_FEATURES` stays as it is. Projects using the wrapper pick it up
+  with `install.py --update`.
 
 ## 2026-11-25
 

@@ -23,7 +23,7 @@
 # project at once. Raise it deliberately, after checking the tool names still
 # match the safety hook and the agents' `tools` lists.
 
-SUPABASE_MCP_VERSION=0.19.0
+SUPABASE_MCP_VERSION=0.21.0
 
 # The server's default tool groups, minus `notebooks`. Notebook tools run SQL
 # stored in a notebook cell, so the safety hook, which reads the SQL in the
