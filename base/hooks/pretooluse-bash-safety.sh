@@ -68,19 +68,4 @@ EOF
   fi
 fi
 
-# --- ASK RULES (exit 0 + JSON — forces a user permission prompt) ---
-# Runs after the block rules so a push chained with something destructive is
-# still blocked. The reason is shown to the user in the prompt.
-
-if echo "$COMMAND" | grep -qE 'git[[:space:]]+push' && ! echo "$COMMAND" | grep -qE '(--delete|-d[[:space:]]|--tags[[:space:]]*$|--dry-run)'; then
-  jq -n '{
-    hookSpecificOutput: {
-      hookEventName: "PreToolUse",
-      permissionDecision: "ask",
-      permissionDecisionReason: "git push publishes these commits. Approve only if the code-reviewer findings on this diff have been addressed."
-    }
-  }'
-  exit 0
-fi
-
 exit 0

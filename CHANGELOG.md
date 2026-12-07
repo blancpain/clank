@@ -3,6 +3,15 @@
 Dated log of what shipped. Newest first. Append an entry when a feature
 lands; keep entries short — the diff is the detail.
 
+## 2026-12-07
+
+- **`bash-safety` no longer prompts before `git push`** (`chore/drop-git-push-prompt`). The hook
+  forced a confirmation on every push, whatever was being pushed and in whichever repo, and
+  checked nothing: the "code-reviewer findings addressed" line was only a reminder. It also let
+  a remote branch deletion through unprompted. Pushes now follow the project's ordinary
+  permission settings; `review-before-commit` still gives the review reminder at commit time.
+  The block rules for destructive SQL and file deletion are unchanged.
+
 ## 2026-11-25
 
 - **Hook fixes carried over from ice-machine** (`fix/hooks-truncate-multiline-project-scope`).

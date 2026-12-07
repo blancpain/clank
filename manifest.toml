@@ -67,7 +67,7 @@ id = "bash-safety"
 type = "hook"
 path = "base/hooks/pretooluse-bash-safety.sh"
 settings_fragment = "base/settings.fragments/bash-safety.json"
-description = "PreToolUse Bash guardrails — destructive SQL block, rm block, confirmation prompt before git push"
+description = "PreToolUse Bash guardrails — destructive SQL block, rm block"
 tags = ["base", "safety"]
 
 [[artifacts]]
