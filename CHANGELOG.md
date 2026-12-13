@@ -3,6 +3,15 @@
 Dated log of what shipped. Newest first. Append an entry when a feature
 lands; keep entries short — the diff is the detail.
 
+## 2026-12-13
+
+- **Toolbox pin raised to 1.20.0** (`chore/toolbox-pin-1.20.0`, was 1.18.0). The `postgres`
+  prebuilt serves the same 29 tools in 1.18.0, 1.19.0 and 1.20.0, with the same names, parameters
+  and annotations, so the safety hook's `matcher` and the agents' `tools` lists still match.
+  1.19.0 fixes `list_autovacuum_configurations` on PostgreSQL 18 and an early close of the stdio
+  read channel; 1.20.0 has no Postgres-specific changes. Projects using the wrapper pick it up with
+  `install.py --update`.
+
 ## 2026-12-07
 
 - **`bash-safety` no longer prompts before `git push`** (`chore/drop-git-push-prompt`). The hook
