@@ -27,7 +27,7 @@ READ_ONLY=true
 # Pinned so a new Toolbox release cannot change the tools under every project
 # at once. Raise it deliberately, after checking the tool names still match
 # the safety hook and the agents' `tools` lists.
-TOOLBOX_VERSION=1.18.0
+TOOLBOX_VERSION=1.20.0
 
 VAR_NAME="${1:-DB_URL}"
 PROJECT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
